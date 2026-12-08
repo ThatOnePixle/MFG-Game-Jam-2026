@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://cghgpyhfye15w"]
+
+[ext_resource type="Script" uid="uid://t2mv6xiyhmn6" path="res://scripts/spike_enemy.gd" id="1_duetd"]
+[ext_resource type="Texture2D" uid="uid://byi43uutqiwsg" path="res://assets/Spider_Jump.png" id="2_4ignb"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2118y"]
+atlas = ExtResource("2_4ignb")
+region = Rect2(8, 0, 61, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_musww"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2118y")
+}],
+"loop": true,
+"name": &"run",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_85gkg"]
+radius = 14.0
+
+[node name="Spike enemy" type="CharacterBody2D" unique_id=638183804]
+collision_layer = 2
+platform_floor_layers = 1
+script = ExtResource("1_duetd")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1911030849]
+position = Vector2(3, -16)
+sprite_frames = SubResource("SpriteFrames_musww")
+animation = &"run"
+autoplay = "run"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1495891660]
+position = Vector2(1, -19)
+shape = SubResource("CircleShape2D_85gkg")
+
+[node name="RayCastRight" type="RayCast2D" parent="." unique_id=1391219616]
+position = Vector2(1, -19)
+target_position = Vector2(26, 0)
+
+[node name="RayCastLeft" type="RayCast2D" parent="." unique_id=658796802]
+position = Vector2(1, -19)
+target_position = Vector2(-28, 0)
