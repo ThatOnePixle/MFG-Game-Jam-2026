@@ -9,9 +9,9 @@ signal hurt_player # self explanatory
 var damage_boost: float = 1.0 # higher difficulty = higher boost
 var speed_boost: float = 1.0 # same as above
 var direction = -1 # the enemy faces left initially
-const JUMP_VELOCITY = -400.0
-const speed = 220
-const damage = 20
+
+const SPEED = 220
+const DAMAGE = 20
 
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var ray_cast_right: RayCast2D = $RayCastRight
@@ -21,7 +21,7 @@ const damage = 20
 
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
-	if body.name == "Player":
+	if body.name == "player":
 		pass # signal will be sent to trigger player health loss
 
 
@@ -42,8 +42,8 @@ func _physics_process(delta: float) -> void:
 	
 	#left to right movement
 	if direction != 0:
-		velocity.x = direction * speed * speed_boost
+		velocity.x = direction * SPEED * speed_boost
 	else:
-		velocity.x = move_toward(velocity.x, 0, speed) # gradual slow down
+		velocity.x = move_toward(velocity.x, 0, SPEED) # gradual slow down
 
 	move_and_slide()

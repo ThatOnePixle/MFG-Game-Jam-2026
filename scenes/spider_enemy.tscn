@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bj0sipmjh4sxg"]
 
 [ext_resource type="Texture2D" uid="uid://c4pcawlor2ltp" path="res://assets/Spider_Land.png" id="1_hnado"]
+[ext_resource type="Script" uid="uid://do6xgpgfnea8m" path="res://scripts/spider_enemy.gd" id="1_puuph"]
 [ext_resource type="Texture2D" uid="uid://byi43uutqiwsg" path="res://assets/Spider_Jump.png" id="2_puuph"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_i4n6y"]
@@ -86,13 +87,13 @@ height = 16.447361
 
 [node name="spider enemy" type="CharacterBody2D" unique_id=883855256]
 position = Vector2(-1, -18)
-slide_on_ceiling = false
+script = ExtResource("1_puuph")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1004710530]
 sprite_frames = SubResource("SpriteFrames_j5sri")
 animation = &"aerial"
 autoplay = "idle"
-frame_progress = 0.22767912
+frame_progress = 0.5369537
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=255870047]
 position = Vector2(2.5, -3)
@@ -100,9 +101,14 @@ rotation = -1.5707964
 shape = SubResource("RectangleShape2D_hnado")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1819416538]
+collision_mask = 4
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="Area2D" unique_id=415737810]
 position = Vector2(3, -8)
 rotation = -1.5707964
 scale = Vector2(2.0400004, 1.9456007)
 shape = SubResource("CapsuleShape2D_puuph")
+
+[node name="Timer" type="Timer" parent="." unique_id=755415760]
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
