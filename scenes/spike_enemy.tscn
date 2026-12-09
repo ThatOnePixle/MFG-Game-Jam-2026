@@ -43,3 +43,11 @@ target_position = Vector2(26, 0)
 [node name="RayCastLeft" type="RayCast2D" parent="." unique_id=658796802]
 position = Vector2(1, -19)
 target_position = Vector2(-28, 0)
+
+[node name="RayCastGroundRight" type="RayCast2D" parent="." unique_id=409460150]
+position = Vector2(1, -19)
+target_position = Vector2(23, 15)
+
+[node name="RayCastGroundLeft" type="RayCast2D" parent="." unique_id=234466009]
+position = Vector2(1, -19)
+target_position = Vector2(-27, 15)
