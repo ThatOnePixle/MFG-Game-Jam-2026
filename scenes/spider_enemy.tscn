@@ -1,0 +1,108 @@
+[gd_scene format=3 uid="uid://bj0sipmjh4sxg"]
+
+[ext_resource type="Texture2D" uid="uid://c4pcawlor2ltp" path="res://assets/Spider_Land.png" id="1_hnado"]
+[ext_resource type="Texture2D" uid="uid://byi43uutqiwsg" path="res://assets/Spider_Jump.png" id="2_puuph"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i4n6y"]
+atlas = ExtResource("1_hnado")
+region = Rect2(130, 0, 62, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kvmen"]
+atlas = ExtResource("2_puuph")
+region = Rect2(68, 0, 62, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_besi4"]
+atlas = ExtResource("2_puuph")
+region = Rect2(130, 0, 62, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_43idv"]
+atlas = ExtResource("2_puuph")
+region = Rect2(6, 0, 62, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xs5xl"]
+atlas = ExtResource("2_puuph")
+region = Rect2(68, 0, 62, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5232n"]
+atlas = ExtResource("2_puuph")
+region = Rect2(130, 0, 62, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ovmcp"]
+atlas = ExtResource("1_hnado")
+region = Rect2(68, 0, 62, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_trts1"]
+atlas = ExtResource("1_hnado")
+region = Rect2(130, 0, 62, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_j5sri"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i4n6y")
+}],
+"loop": true,
+"name": &"aerial",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kvmen")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_besi4")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.7,
+"texture": SubResource("AtlasTexture_43idv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xs5xl")
+}, {
+"duration": 0.6,
+"texture": SubResource("AtlasTexture_5232n")
+}, {
+"duration": 0.4,
+"texture": SubResource("AtlasTexture_ovmcp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_trts1")
+}],
+"loop": true,
+"name": &"jump and land",
+"speed": 12.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hnado"]
+size = Vector2(40, 33)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_puuph"]
+radius = 5.3921556
+height = 16.447361
+
+[node name="spider enemy" type="CharacterBody2D" unique_id=883855256]
+position = Vector2(-1, -18)
+slide_on_ceiling = false
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1004710530]
+sprite_frames = SubResource("SpriteFrames_j5sri")
+animation = &"aerial"
+autoplay = "idle"
+frame_progress = 0.22767912
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=255870047]
+position = Vector2(2.5, -3)
+rotation = -1.5707964
+shape = SubResource("RectangleShape2D_hnado")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1819416538]
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Area2D" unique_id=415737810]
+position = Vector2(3, -8)
+rotation = -1.5707964
+scale = Vector2(2.0400004, 1.9456007)
+shape = SubResource("CapsuleShape2D_puuph")
