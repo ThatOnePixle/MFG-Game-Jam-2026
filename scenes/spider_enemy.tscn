@@ -86,21 +86,23 @@ radius = 5.3921556
 height = 16.447361
 
 [node name="spider enemy" type="CharacterBody2D" unique_id=883855256]
-position = Vector2(-1, -18)
+z_index = 2
 script = ExtResource("1_puuph")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1004710530]
+position = Vector2(0, -14)
 sprite_frames = SubResource("SpriteFrames_j5sri")
 animation = &"aerial"
 autoplay = "idle"
-frame_progress = 0.5369537
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=255870047]
-position = Vector2(2.5, -3)
+visible = false
+position = Vector2(2.5, -17)
 rotation = -1.5707964
 shape = SubResource("RectangleShape2D_hnado")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1819416538]
+position = Vector2(0, -14)
 collision_mask = 4
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="Area2D" unique_id=415737810]

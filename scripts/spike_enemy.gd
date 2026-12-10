@@ -4,11 +4,12 @@ extends CharacterBody2D
 #in case of knockback by the player
 #only its spikes harm the player
 
-signal hurt_player # self explanatory
+signal hurt_player(damage) # self explanatory
 
 var damage_boost: float = 1.0 # higher difficulty = higher boost
 var speed_boost: float = 1.0 # same as above
-var direction = -1 # the enemy faces left initially
+var direction = 1 # the enemy faces right initially
+var chase = false # the enemy doesnt chase the player immediately
 
 const SPEED = 220
 const DAMAGE = 20
@@ -22,8 +23,13 @@ const DAMAGE = 20
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	if body.name == "player":
-		pass # signal will be sent to trigger player health loss
+		hurt_player.emit(DAMAGE * damage_boost)
 
+#if player has entered the large area2d around the enemy
+#it starts chasing the player
+func _on_area_2d__if_player_near_body_entered(body: Node2D) -> void:
+	if body.name  == "player":
+		chase = true
 
 func _physics_process(delta: float) -> void:
 
@@ -34,16 +40,33 @@ func _physics_process(delta: float) -> void:
 	#check for collisions(triggers a turn)
 	if ray_cast_right.is_colliding() or (! ray_cast_ground_right.is_colliding()):
 		direction = -1
-		animated_sprite.flip_h = false
+		animated_sprite.flip_h = true
+		chase = false # no chase if it's been blocked off
 		
 	if ray_cast_left.is_colliding() or (! ray_cast_ground_left.is_colliding()):
 		direction = 1
-		animated_sprite.flip_h = true
+		animated_sprite.flip_h = false
+		chase = false
 	
-	#left to right movement
-	if direction != 0:
-		velocity.x = direction * SPEED * speed_boost
-	else:
-		velocity.x = move_toward(velocity.x, 0, SPEED) # gradual slow down
+	#if there's a chase then direction changes to get the player
+	if chase == true:
+		#check if player is to the right or left
+		if %player.position.x > position.x:
+			direction = 1
+			animated_sprite.flip_h = false
+			
+		elif %player.position.x < position.x:
+			direction = -1
+			animated_sprite.flip.h = true
+			
+		else:# if player is directly above enemy
+			pass 
+		
+	#left to right movement only happens on the ground
+	if is_on_floor():
+		if direction != 0:
+			velocity.x = direction * SPEED * speed_boost
+		else:
+			velocity.x = move_toward(velocity.x, 0, SPEED)
 
 	move_and_slide()
