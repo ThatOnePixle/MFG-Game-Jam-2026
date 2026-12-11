@@ -25,9 +25,6 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_musww"]
 size = Vector2(30, 49)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_duetd"]
-size = Vector2(495, 153.5)
-
 [node name="Spike enemy" type="CharacterBody2D" unique_id=638183804]
 collision_layer = 2
 slide_on_ceiling = false
@@ -39,6 +36,7 @@ script = ExtResource("1_duetd")
 [node name="Area2D" type="Area2D" parent="." unique_id=697694285]
 position = Vector2(22, -21)
 collision_mask = 4
+monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1516779626]
 rotation = -1.5707964
@@ -70,12 +68,4 @@ target_position = Vector2(23, 15)
 position = Vector2(-2, -14)
 target_position = Vector2(-27, 15)
 
-[node name="Area2d - if player near" type="Area2D" parent="." unique_id=1017084724]
-position = Vector2(-4, -34)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2d - if player near" unique_id=1724845443]
-position = Vector2(1.5, -43.25)
-shape = SubResource("RectangleShape2D_duetd")
-
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
-[connection signal="body_entered" from="Area2d - if player near" to="." method="_on_area_2d__if_player_near_body_entered"]

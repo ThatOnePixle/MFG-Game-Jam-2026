@@ -11,7 +11,7 @@ var speed_boost: float = 1.0 # same as above
 var direction = 1 # the enemy faces right initially
 var chase = false # the enemy doesnt chase the player immediately
 
-const SPEED = 220
+const SPEED = 280
 const DAMAGE = 20
 
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
@@ -25,14 +25,9 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 	if body.name == "player":
 		hurt_player.emit(DAMAGE * damage_boost)
 
-#if player has entered the large area2d around the enemy
-#it starts chasing the player
-func _on_area_2d__if_player_near_body_entered(body: Node2D) -> void:
-	if body.name  == "player":
-		chase = true
 
 func _physics_process(delta: float) -> void:
-
+	
 	# Add the gravity.
 	if not is_on_floor():
 		velocity += get_gravity() * delta
@@ -47,7 +42,10 @@ func _physics_process(delta: float) -> void:
 		direction = 1
 		animated_sprite.flip_h = false
 		chase = false
-	
+
+	if (%player.position - position).length() < 400:
+		chase = true
+		
 	#if there's a chase then direction changes to get the player
 	if chase == true:
 		#check if player is to the right or left
@@ -57,7 +55,7 @@ func _physics_process(delta: float) -> void:
 			
 		elif %player.position.x < position.x:
 			direction = -1
-			animated_sprite.flip.h = true
+			animated_sprite.flip_h = true
 			
 		else:# if player is directly above enemy
 			pass 

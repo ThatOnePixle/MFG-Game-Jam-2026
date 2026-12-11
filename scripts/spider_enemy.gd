@@ -1,23 +1,77 @@
 extends CharacterBody2D
 
-#the spider enemy waits a bit then jumps towards the
-#player (rough direction)
+#the spider enemy waits 1.5 sec then jumps towards the player
+@onready var shape_cast: ShapeCast2D = $ShapeCast2D
+signal hurt_player(damage)
+@onready var area: Area2D = $Area2D
+const DAMAGE = 75
+var damage_boost = 1
+const SPEED = 300
+var speed_boost  = 1
+@onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
+var t = 0.0 # for curve calculations
+var is_jumping = false
 
-const SPEED = 300.0
-const JUMP_VELOCITY = -400.0
+#the peak point of the arc will be in the middle of the x coordinates and 50 pixels above the player
+var peak = Vector2(0,0)
+	
+func bezier_curve(p0: Vector2, p1: Vector2, p2: Vector2, t: float):
+	var q0 = p0.lerp(p1, t)
+	var q1 = p1.lerp(p2, t)
+	var r: Vector2 = q0.lerp(q1, t)
+	return r
 
 
 func _physics_process(delta: float) -> void:
+	if %player.position.x - position.x < 0:
+		animated_sprite.flip_h = false
+	elif %player.position.x - position.x > 0:
+		animated_sprite.flip_h = true
+	
 	# Add the gravity.
 	if not is_on_floor():
 		velocity += get_gravity() * delta
-
-	# move the spider
-	#velocity.x = direction * SPEED
-	#velocity.x = move_toward(velocity.x, 0, SPEED)
-
+	else:
+		velocity.x = 0 # no sliding after landing
+		animated_sprite.play("idle")
+		if $Timer.is_stopped()  and is_jumping  == false:
+			$Timer.start()
+	
+	#handle jumps
+	if is_jumping:
+		
+		if t > 1: # jump is over
+			is_jumping = false
+			
+		else:
+				animated_sprite.play("aerial")
+				t += delta
+				if position.y > %player.position.y: # stop tryna continue the jump once youre above them
+					#get the point on the curve enemy should reach
+					var point = bezier_curve(position, peak, %player.position, t)
+				
+					velocity = (point - position).normalized() # so we can apply our own speed
+					velocity *= SPEED * speed_boost
+				else:
+					is_jumping = false
+				
+			
+			
+			
 	move_and_slide()
 
-
+#when spider will jump
 func _on_timer_timeout() -> void:
-	pass # Replace with function body.
+	if shape_cast.is_colliding(): # no jump if something on top (like player)
+		$Timer.start()
+	else:
+		animated_sprite.play("jump and land")
+		t = 0 #reset it so jumps work
+		is_jumping = true
+		$Timer.stop() # wait til jumps over to start again
+		peak = Vector2((position.x + %player.position.x)/2, %player.position.y - 50)
+
+
+func _on_area_2d_body_entered(body: Node2D) -> void:
+	if body.name == "player":
+		hurt_player.emit(DAMAGE * damage_boost)
