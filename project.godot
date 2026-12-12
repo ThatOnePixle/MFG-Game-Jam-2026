@@ -15,12 +15,22 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 [application]
 
 config/name="MFG Game Jam 2026"
+run/main_scene="res://Scenes/Levels/level_1.tscn"
 config/features=PackedStringArray("4.6", "Forward Plus")
 config/icon="res://icon.svg"
 
 [autoload]
 
 Signal_global="*uid://c7g2ihjp4p435"
+PalletManager="*res://Scenes/UI/pallet_manager.tscn"
+Global="*res://Scripts/global.gd"
+
+[display]
+
+window/size/viewport_width=960
+window/size/viewport_height=540
+window/size/mode=3
+window/stretch/mode="viewport"
 
 [rendering]
 
