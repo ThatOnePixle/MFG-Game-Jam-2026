@@ -10,6 +10,7 @@ var damage_boost: float = 1.0 # higher difficulty = higher boost
 var speed_boost: float = 1.0 # same as above
 var direction = 1 # the enemy faces right initially
 var chase = false # the enemy doesnt chase the player immediately
+var health = 100
 
 const SPEED = 280
 const DAMAGE = 20

@@ -1,19 +1,25 @@
 extends CharacterBody2D
 
-#the spider enemy waits 1.5 sec then jumps towards the player
-@onready var shape_cast: ShapeCast2D = $ShapeCast2D
-signal hurt_player(damage)
-@onready var area: Area2D = $Area2D
-const DAMAGE = 75
-var damage_boost = 1
-const SPEED = 300
-var speed_boost  = 1
-@onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
-var t = 0.0 # for curve calculations
-var is_jumping = false
+#the spider enemy waits 0.5 sec then jumps towards the player
 
+@onready var shape_cast: ShapeCast2D = $ShapeCast2D
+@onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var area: Area2D = $Area2D
+
+signal hurt_player(damage)
+
+const DAMAGE = 75
+const SPEED = 300
+
+var damage_boost = 1
+var speed_boost  = 1
+var t = 0.0 # for curve calculations
+var p0 = Vector2(0,0) # enemy pos for curve
+var p2 = Vector2(0,0) # player pos for curve
+var is_jumping = false
 #the peak point of the arc will be in the middle of the x coordinates and 50 pixels above the player
 var peak = Vector2(0,0)
+	
 	
 func bezier_curve(p0: Vector2, p1: Vector2, p2: Vector2, t: float):
 	var q0 = p0.lerp(p1, t)
@@ -46,9 +52,9 @@ func _physics_process(delta: float) -> void:
 		else:
 				animated_sprite.play("aerial")
 				t += delta
-				if position.y > %player.position.y: # stop tryna continue the jump once youre above them
+				if position.y > %player.position.y: # only do this if below the player
 					#get the point on the curve enemy should reach
-					var point = bezier_curve(position, peak, %player.position, t)
+					var point = bezier_curve(p0, peak, p2, t)
 				
 					velocity = (point - position).normalized() # so we can apply our own speed
 					velocity *= SPEED * speed_boost
@@ -70,6 +76,8 @@ func _on_timer_timeout() -> void:
 		is_jumping = true
 		$Timer.stop() # wait til jumps over to start again
 		peak = Vector2((position.x + %player.position.x)/2, %player.position.y - 50)
+		p0 = position
+		p2 = %player.position
 
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
