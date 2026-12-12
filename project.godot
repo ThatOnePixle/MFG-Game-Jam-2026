@@ -17,7 +17,8 @@ config/icon="res://icon.svg"
 
 [autoload]
 
-PalletManager="*res://Scenes/Wheel Manager/pallet_manager.tscn"
+PalletManager="*res://Scenes/UI/pallet_manager.tscn"
+Global="*res://Scripts/global.gd"
 
 [display]
 
