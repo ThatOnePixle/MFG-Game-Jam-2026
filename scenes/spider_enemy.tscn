@@ -3,6 +3,8 @@
 [ext_resource type="Texture2D" uid="uid://c4pcawlor2ltp" path="res://assets/Spider_Land.png" id="1_hnado"]
 [ext_resource type="Script" uid="uid://do6xgpgfnea8m" path="res://scripts/spider_enemy.gd" id="1_puuph"]
 [ext_resource type="Texture2D" uid="uid://byi43uutqiwsg" path="res://assets/Spider_Jump.png" id="2_puuph"]
+[ext_resource type="AudioStream" uid="uid://bhagyn3tk61yk" path="res://assets/gamejam2hittingenemy.ogg" id="4_i4n6y"]
+[ext_resource type="AudioStream" uid="uid://88qejy8nr0i5" path="res://assets/gamejam2jumping.ogg" id="5_kvmen"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_i4n6y"]
 atlas = ExtResource("1_hnado")
@@ -89,6 +91,7 @@ height = 23.64308
 
 [node name="spider enemy" type="CharacterBody2D" unique_id=883855256]
 z_index = 2
+collision_layer = 3
 script = ExtResource("1_puuph")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1004710530]
@@ -124,6 +127,12 @@ rotation = -1.5707964
 scale = Vector2(0.48000002, 0.44000226)
 shape = SubResource("RectangleShape2D_puuph")
 collision_mask = 7
+
+[node name="hurt" type="AudioStreamPlayer2D" parent="." unique_id=1201598990]
+stream = ExtResource("4_i4n6y")
+
+[node name="jump" type="AudioStreamPlayer2D" parent="." unique_id=1695823712]
+stream = ExtResource("5_kvmen")
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://h41tedrfysja" path="res://scripts/shooter.gd" id="1_1e8ai"]
 [ext_resource type="Texture2D" uid="uid://bmu7dna774y1j" path="res://assets/Sentry.png" id="1_gt117"]
+[ext_resource type="AudioStream" uid="uid://bhagyn3tk61yk" path="res://assets/gamejam2hittingenemy.ogg" id="3_lynhg"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1e8ai"]
 size = Vector2(54, 32)
@@ -22,5 +23,8 @@ shape = SubResource("RectangleShape2D_1e8ai")
 
 [node name="Timer" type="Timer" parent="." unique_id=1866032196]
 autostart = true
+
+[node name="hurt" type="AudioStreamPlayer2D" parent="." unique_id=1103687548]
+stream = ExtResource("3_lynhg")
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

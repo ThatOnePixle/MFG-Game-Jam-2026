@@ -5,6 +5,8 @@ extends CharacterBody2D
 @onready var shape_cast: ShapeCast2D = $ShapeCast2D
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var area: Area2D = $Area2D
+@onready var hurt: AudioStreamPlayer2D = $hurt
+@onready var jump: AudioStreamPlayer2D = $jump
 
 
 const DAMAGE = 150
@@ -20,7 +22,11 @@ var is_jumping = false
 #the peak point of the arc will be in the middle of the x coordinates and 50 pixels above the player
 var peak = Vector2(0,0)
 	
-	
+
+func _damage_taken(damage):
+	hurt.play()
+	health -= damage
+
 func bezier_curve(p0: Vector2, p1: Vector2, p2: Vector2, t: float):
 	var q0 = p0.lerp(p1, t)
 	var q1 = p1.lerp(p2, t)
@@ -74,6 +80,7 @@ func _on_timer_timeout() -> void:
 	if shape_cast.is_colliding() or (not is_on_floor()): # no jump if something on top (like player)
 		$Timer.start()
 	else:
+		jump.play()
 		animated_sprite.play("jump and land")
 		t = 0 #reset it so jumps work
 		is_jumping = true

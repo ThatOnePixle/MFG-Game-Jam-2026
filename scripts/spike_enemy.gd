@@ -19,7 +19,12 @@ const DAMAGE = 20
 @onready var ray_cast_left: RayCast2D = $RayCastLeft
 @onready var ray_cast_ground_right: RayCast2D = $RayCastGroundRight
 @onready var ray_cast_ground_left: RayCast2D = $RayCastGroundLeft
+@onready var hurt: AudioStreamPlayer2D = $hurt
 
+
+func _damage_taken(damage):
+	hurt.play()
+	health -= damage
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	if body.name == "player":
@@ -27,6 +32,8 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if health <= 0:
+		queue_free()
 	
 	# Add the gravity.
 	if not is_on_floor():

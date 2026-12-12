@@ -1,5 +1,6 @@
 extends CharacterBody2D
 
+@onready var blast: AudioStreamPlayer2D = $blast
 
 const SPEED = 400
 const DAMAGE = 40
@@ -16,6 +17,7 @@ func _ready() -> void:
 	global_position = Position
 	global_rotation = Rotation
 	z_index = z
+	blast.play()
 
 func _physics_process(_delta: float) -> void:
 	velocity = Vector2(SPEED*speed_boost,0).rotated(dir)#movement is directly to the right then rotated by how much is needed
