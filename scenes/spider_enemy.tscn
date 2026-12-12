@@ -1,0 +1,138 @@
+[gd_scene format=3 uid="uid://bj0sipmjh4sxg"]
+
+[ext_resource type="Texture2D" uid="uid://c4pcawlor2ltp" path="res://assets/Spider_Land.png" id="1_hnado"]
+[ext_resource type="Script" uid="uid://do6xgpgfnea8m" path="res://scripts/spider_enemy.gd" id="1_puuph"]
+[ext_resource type="Texture2D" uid="uid://byi43uutqiwsg" path="res://assets/Spider_Jump.png" id="2_puuph"]
+[ext_resource type="AudioStream" uid="uid://bhagyn3tk61yk" path="res://assets/gamejam2hittingenemy.ogg" id="4_i4n6y"]
+[ext_resource type="AudioStream" uid="uid://88qejy8nr0i5" path="res://assets/gamejam2jumping.ogg" id="5_kvmen"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i4n6y"]
+atlas = ExtResource("1_hnado")
+region = Rect2(130, 0, 62, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kvmen"]
+atlas = ExtResource("2_puuph")
+region = Rect2(68, 0, 62, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_besi4"]
+atlas = ExtResource("2_puuph")
+region = Rect2(130, 0, 62, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_43idv"]
+atlas = ExtResource("2_puuph")
+region = Rect2(6, 0, 62, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xs5xl"]
+atlas = ExtResource("2_puuph")
+region = Rect2(68, 0, 62, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5232n"]
+atlas = ExtResource("2_puuph")
+region = Rect2(130, 0, 62, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ovmcp"]
+atlas = ExtResource("1_hnado")
+region = Rect2(68, 0, 62, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_trts1"]
+atlas = ExtResource("1_hnado")
+region = Rect2(130, 0, 62, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_j5sri"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i4n6y")
+}],
+"loop": true,
+"name": &"aerial",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kvmen")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_besi4")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.7,
+"texture": SubResource("AtlasTexture_43idv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xs5xl")
+}, {
+"duration": 0.6,
+"texture": SubResource("AtlasTexture_5232n")
+}, {
+"duration": 0.4,
+"texture": SubResource("AtlasTexture_ovmcp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_trts1")
+}],
+"loop": true,
+"name": &"jump and land",
+"speed": 12.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hnado"]
+size = Vector2(32, 32)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_puuph"]
+radius = 8.333331
+height = 23.64308
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_puuph"]
+
+[node name="spider enemy" type="CharacterBody2D" unique_id=883855256]
+z_index = 2
+collision_layer = 3
+script = ExtResource("1_puuph")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1004710530]
+position = Vector2(0, -14)
+sprite_frames = SubResource("SpriteFrames_j5sri")
+animation = &"aerial"
+autoplay = "idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=255870047]
+position = Vector2(1.9999995, -21)
+rotation = -1.5707964
+shape = SubResource("RectangleShape2D_hnado")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1819416538]
+position = Vector2(0, -14)
+collision_mask = 4
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Area2D" unique_id=415737810]
+position = Vector2(2, -3)
+rotation = -1.5707964
+scale = Vector2(2.0400004, 1.9456007)
+shape = SubResource("CapsuleShape2D_puuph")
+
+[node name="Timer" type="Timer" parent="." unique_id=755415760]
+process_callback = 0
+wait_time = 0.5
+one_shot = true
+autostart = true
+
+[node name="ShapeCast2D" type="ShapeCast2D" parent="." unique_id=40497815]
+position = Vector2(-8, -40)
+rotation = -1.5707964
+scale = Vector2(0.48000002, 0.44000226)
+shape = SubResource("RectangleShape2D_puuph")
+collision_mask = 7
+
+[node name="hurt" type="AudioStreamPlayer2D" parent="." unique_id=1201598990]
+stream = ExtResource("4_i4n6y")
+
+[node name="jump" type="AudioStreamPlayer2D" parent="." unique_id=1695823712]
+stream = ExtResource("5_kvmen")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
