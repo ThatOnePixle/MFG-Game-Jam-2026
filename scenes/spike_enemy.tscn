@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cghgpyhfye15w"]
 
-[ext_resource type="Script" uid="uid://t2mv6xiyhmn6" path="res://scripts/spike_enemy.gd" id="1_duetd"]
+[ext_resource type="Script" uid="uid://t2mv6xiyhmn6" path="res://Scripts/spike_enemy.gd" id="1_duetd"]
 [ext_resource type="Texture2D" uid="uid://cpcq8nsiepuw3" path="res://assets/Robot_test.png" id="2_duetd"]
 [ext_resource type="AudioStream" uid="uid://bhagyn3tk61yk" path="res://assets/gamejam2hittingenemy.ogg" id="3_4ignb"]
 
@@ -55,11 +55,11 @@ shape = SubResource("RectangleShape2D_musww")
 
 [node name="RayCastRight" type="RayCast2D" parent="." unique_id=1391219616]
 position = Vector2(-2, -14)
-target_position = Vector2(39, 0)
+target_position = Vector2(24, 0)
 
 [node name="RayCastLeft" type="RayCast2D" parent="." unique_id=658796802]
 position = Vector2(-2, -14)
-target_position = Vector2(-43, 0)
+target_position = Vector2(-31, 0)
 
 [node name="RayCastGroundRight" type="RayCast2D" parent="." unique_id=409460150]
 position = Vector2(-2, -14)

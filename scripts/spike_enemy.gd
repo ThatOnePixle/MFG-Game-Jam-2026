@@ -8,11 +8,10 @@ extends CharacterBody2D
 var damage_boost: float = 1.0 # higher difficulty = higher boost
 var speed_boost: float = 1.0 # same as above
 var direction = 1 # the enemy faces right initially
-var chase = false # the enemy doesnt chase the player immediately
 var health = 100
 
-const SPEED = 300
-const DAMAGE = 20
+const SPEED = 100
+const DAMAGE = 40
 
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var ray_cast_right: RayCast2D = $RayCastRight
@@ -43,29 +42,10 @@ func _physics_process(delta: float) -> void:
 	if ray_cast_right.is_colliding() or (! ray_cast_ground_right.is_colliding()):
 		direction = -1
 		animated_sprite.flip_h = true
-		chase = false # no chase if it's been blocked off
 		
 	if ray_cast_left.is_colliding() or (! ray_cast_ground_left.is_colliding()):
 		direction = 1
 		animated_sprite.flip_h = false
-		chase = false
-
-	if (%player.global_position - global_position).length() < 400:
-		chase = true
-		
-	#if there's a chase then direction changes to get the player
-	if chase == true:
-		#check if player is to the right or left
-		if %player.global_position.x > global_position.x:
-			direction = 1
-			animated_sprite.flip_h = false
-			
-		elif %player.global_position.x < global_position.x:
-			direction = -1
-			animated_sprite.flip_h = true
-			
-		else:# if player is directly above enemy
-			pass 
 		
 	#left to right movement only happens on the ground
 	if is_on_floor():

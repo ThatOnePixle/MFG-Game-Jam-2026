@@ -1,11 +1,26 @@
 extends CharacterBody2D
 
+@onready var player_hurt: AudioStreamPlayer2D = $"player hurt"
+@onready var player_die: AudioStreamPlayer2D = $"player die"
 
 const SPEED = 300.0
-const JUMP_VELOCITY = -400.0
+const JUMP_VELOCITY = -500.0
 
+var health = 300
+
+func _ready() -> void:
+	Signal_global.hurt_player.connect(_take_damage)
+
+func _take_damage(damage):
+	health -= damage
+	player_hurt.play()
 
 func _physics_process(delta: float) -> void:
+	if health <= 0:
+		player_die.play()
+		await player_die.finished
+		queue_free()
+	
 	# Add the gravity.
 	if not is_on_floor():
 		velocity += get_gravity() * delta

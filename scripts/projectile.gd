@@ -3,7 +3,7 @@ extends CharacterBody2D
 @onready var blast: AudioStreamPlayer2D = $blast
 
 const SPEED = 400
-const DAMAGE = 40
+const DAMAGE = 20
 
 var speed_boost = 1
 var damage_boost = 1
