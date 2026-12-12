@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://xaf7vkfn51x4"
-path="res://.godot/imported/BaseTileSet.png-c6f73c015fffc052448318dd3b02426f.ctex"
+uid="uid://cmhqqxg1jaelf"
+path="res://.godot/imported/SpeedUp.png-fa3b36cd0d2a09bb61ead1ba6be9d5e4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Art/BaseTileSet.png"
-dest_files=["res://.godot/imported/BaseTileSet.png-c6f73c015fffc052448318dd3b02426f.ctex"]
+source_file="res://Art/SpeedUp.png"
+dest_files=["res://.godot/imported/SpeedUp.png-fa3b36cd0d2a09bb61ead1ba6be9d5e4.ctex"]
 
 [params]
 

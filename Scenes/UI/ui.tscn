@@ -1,0 +1,149 @@
+[gd_scene load_steps=21 format=3 uid="uid://cqprjtekla3tk"]
+
+[ext_resource type="Script" uid="uid://bt0d1wa6d0see" path="res://Scripts/wheel_manager.gd" id="1_fo61o"]
+[ext_resource type="PackedScene" uid="uid://dwy2bsaapt35s" path="res://Scenes/UI/pallet_manager.tscn" id="2_alcrr"]
+[ext_resource type="Texture2D" uid="uid://ejs8pvvb67q5" path="res://Art/DiffWheel.png" id="3_1c2ca"]
+[ext_resource type="Texture2D" uid="uid://cmhqqxg1jaelf" path="res://Art/SpeedUp.png" id="4_duuxe"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cyadu"]
+atlas = ExtResource("3_1c2ca")
+region = Rect2(0, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xgxfi"]
+atlas = ExtResource("3_1c2ca")
+region = Rect2(64, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5f3p6"]
+atlas = ExtResource("3_1c2ca")
+region = Rect2(128, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jv26f"]
+atlas = ExtResource("3_1c2ca")
+region = Rect2(192, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rb0md"]
+atlas = ExtResource("3_1c2ca")
+region = Rect2(256, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u5ghp"]
+atlas = ExtResource("3_1c2ca")
+region = Rect2(320, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hwvp3"]
+atlas = ExtResource("3_1c2ca")
+region = Rect2(384, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_afv7b"]
+atlas = ExtResource("3_1c2ca")
+region = Rect2(448, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7r2dd"]
+atlas = ExtResource("3_1c2ca")
+region = Rect2(512, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k2mw1"]
+atlas = ExtResource("3_1c2ca")
+region = Rect2(576, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tjl6l"]
+atlas = ExtResource("3_1c2ca")
+region = Rect2(640, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_irw6p"]
+atlas = ExtResource("3_1c2ca")
+region = Rect2(704, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_31phq"]
+atlas = ExtResource("3_1c2ca")
+region = Rect2(768, 0, 64, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_cyadu"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cyadu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xgxfi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5f3p6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jv26f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rb0md")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u5ghp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hwvp3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_afv7b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7r2dd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k2mw1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tjl6l")
+}],
+"loop": true,
+"name": &"numbers",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_irw6p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_31phq")
+}],
+"loop": true,
+"name": &"spin",
+"speed": 6.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3628d"]
+atlas = ExtResource("4_duuxe")
+region = Rect2(0, 0, 200, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_irw6p"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3628d")
+}, {
+"duration": 1.0,
+"texture": null
+}],
+"loop": true,
+"name": &"flash",
+"speed": 5.0
+}]
+
+[node name="UI" type="CanvasLayer"]
+
+[node name="Wheel manager" type="Node2D" parent="."]
+position = Vector2(480, 340)
+script = ExtResource("1_fo61o")
+
+[node name="Pallet Manager" parent="Wheel manager" instance=ExtResource("2_alcrr")]
+
+[node name="Wheel Sprite" type="AnimatedSprite2D" parent="Wheel manager"]
+position = Vector2(0, 140)
+scale = Vector2(4, 4)
+sprite_frames = SubResource("SpriteFrames_cyadu")
+animation = &"numbers"
+
+[node name="Speed Up Text" type="AnimatedSprite2D" parent="Wheel manager"]
+position = Vector2(0, -250)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_irw6p")
+animation = &"flash"
+frame_progress = 0.27511254
