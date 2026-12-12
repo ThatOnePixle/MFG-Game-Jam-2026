@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://b8ancqol2bkhg"]
 
 [ext_resource type="Script" uid="uid://broecuivufywt" path="res://scenes/player.gd" id="1_lnu2h"]
-[ext_resource type="PackedScene" uid="uid://bj0sipmjh4sxg" path="res://scenes/spider_enemy.tscn" id="1_uwrxv"]
 [ext_resource type="Texture2D" uid="uid://cpcq8nsiepuw3" path="res://assets/Robot_test.png" id="2_yqjtg"]
+[ext_resource type="PackedScene" uid="uid://bgdllqy0egk1u" path="res://scenes/firewall.tscn" id="3_lnu2h"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yqjtg"]
 size = Vector2(3274, 84)
@@ -44,10 +44,11 @@ sprite_frames = SubResource("SpriteFrames_lbhrr")
 autoplay = "default"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="player" unique_id=157674277]
+position = Vector2(-5, 16)
 shape = SubResource("RectangleShape2D_lnu2h")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1059922077]
 position = Vector2(-15, -219)
 
-[node name="spider enemy" parent="." unique_id=883855256 instance=ExtResource("1_uwrxv")]
-position = Vector2(323, -59)
+[node name="firewall" parent="." unique_id=1615408241 instance=ExtResource("3_lnu2h")]
+position = Vector2(75, -50)

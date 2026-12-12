@@ -9,8 +9,9 @@ extends CharacterBody2D
 signal hurt_player(damage)
 
 const DAMAGE = 75
-const SPEED = 300
+const SPEED = 500
 
+var health = 75
 var damage_boost = 1
 var speed_boost  = 1
 var t = 0.0 # for curve calculations
@@ -29,6 +30,9 @@ func bezier_curve(p0: Vector2, p1: Vector2, p2: Vector2, t: float):
 
 
 func _physics_process(delta: float) -> void:
+	if health <= 0: # delete the node once it dies
+		queue_free()
+	
 	if %player.position.x - position.x < 0:
 		animated_sprite.flip_h = false
 	elif %player.position.x - position.x > 0:
@@ -68,14 +72,14 @@ func _physics_process(delta: float) -> void:
 
 #when spider will jump
 func _on_timer_timeout() -> void:
-	if shape_cast.is_colliding(): # no jump if something on top (like player)
+	if shape_cast.is_colliding() or (not is_on_floor()): # no jump if something on top (like player)
 		$Timer.start()
 	else:
 		animated_sprite.play("jump and land")
 		t = 0 #reset it so jumps work
 		is_jumping = true
 		$Timer.stop() # wait til jumps over to start again
-		peak = Vector2((position.x + %player.position.x)/2, %player.position.y - 50)
+		peak = Vector2((position.x + %player.position.x)/2, %player.position.y - 100)
 		p0 = position
 		p2 = %player.position
 
@@ -83,3 +87,4 @@ func _on_timer_timeout() -> void:
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	if body.name == "player":
 		hurt_player.emit(DAMAGE * damage_boost)
+		health = 0
