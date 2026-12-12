@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://broecuivufywt" path="res://scenes/player.gd" id="1_lnu2h"]
 [ext_resource type="Texture2D" uid="uid://cpcq8nsiepuw3" path="res://assets/Robot_test.png" id="2_yqjtg"]
-[ext_resource type="PackedScene" uid="uid://bgdllqy0egk1u" path="res://scenes/firewall.tscn" id="3_lnu2h"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yqjtg"]
 size = Vector2(3274, 84)
@@ -49,6 +48,3 @@ shape = SubResource("RectangleShape2D_lnu2h")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1059922077]
 position = Vector2(-15, -219)
-
-[node name="firewall" parent="." unique_id=1615408241 instance=ExtResource("3_lnu2h")]
-position = Vector2(75, -50)
