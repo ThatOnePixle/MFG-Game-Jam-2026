@@ -4,7 +4,6 @@ extends CharacterBody2D
 #in case of knockback by the player
 #only its spikes harm the player
 
-signal hurt_player(damage) # self explanatory
 
 var damage_boost: float = 1.0 # higher difficulty = higher boost
 var speed_boost: float = 1.0 # same as above
@@ -12,7 +11,7 @@ var direction = 1 # the enemy faces right initially
 var chase = false # the enemy doesnt chase the player immediately
 var health = 100
 
-const SPEED = 280
+const SPEED = 300
 const DAMAGE = 20
 
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
@@ -24,7 +23,7 @@ const DAMAGE = 20
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	if body.name == "player":
-		hurt_player.emit(DAMAGE * damage_boost)
+		Signal_global.hurt_player.emit(DAMAGE * damage_boost)
 
 
 func _physics_process(delta: float) -> void:
@@ -44,17 +43,17 @@ func _physics_process(delta: float) -> void:
 		animated_sprite.flip_h = false
 		chase = false
 
-	if (%player.position - position).length() < 400:
+	if (%player.global_position - global_position).length() < 400:
 		chase = true
 		
 	#if there's a chase then direction changes to get the player
 	if chase == true:
 		#check if player is to the right or left
-		if %player.position.x > position.x:
+		if %player.global_position.x > global_position.x:
 			direction = 1
 			animated_sprite.flip_h = false
 			
-		elif %player.position.x < position.x:
+		elif %player.global_position.x < global_position.x:
 			direction = -1
 			animated_sprite.flip_h = true
 			

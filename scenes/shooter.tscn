@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://bsnq45i8pj1t"]
+
+[ext_resource type="Script" uid="uid://h41tedrfysja" path="res://scripts/shooter.gd" id="1_1e8ai"]
+[ext_resource type="Texture2D" uid="uid://bmu7dna774y1j" path="res://assets/Sentry.png" id="1_gt117"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1e8ai"]
+size = Vector2(54, 32)
+
+[node name="shooter" type="StaticBody2D" unique_id=1730166596]
+z_index = 2
+rotation = -6.2831855
+collision_layer = 2
+script = ExtResource("1_1e8ai")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1582074836]
+rotation = -1.5707964
+texture = ExtResource("1_gt117")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=860932837]
+rotation = -1.5707964
+shape = SubResource("RectangleShape2D_1e8ai")
+
+[node name="Timer" type="Timer" parent="." unique_id=1866032196]
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

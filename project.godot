@@ -19,6 +19,10 @@ run/main_scene="uid://b8ancqol2bkhg"
 config/features=PackedStringArray("4.6", "Forward Plus")
 config/icon="res://icon.svg"
 
+[autoload]
+
+Signal_global="*uid://c7g2ihjp4p435"
+
 [rendering]
 
 textures/canvas_textures/default_texture_filter=0

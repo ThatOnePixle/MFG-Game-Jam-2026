@@ -172,6 +172,7 @@ autoplay = &"animation"
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1510534577]
 position = Vector2(-3, -37)
+collision_mask = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=752113703]
 position = Vector2(5, -121)

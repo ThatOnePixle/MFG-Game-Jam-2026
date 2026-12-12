@@ -6,9 +6,8 @@ extends CharacterBody2D
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var area: Area2D = $Area2D
 
-signal hurt_player(damage)
 
-const DAMAGE = 75
+const DAMAGE = 150
 const SPEED = 500
 
 var health = 75
@@ -35,7 +34,7 @@ func _physics_process(delta: float) -> void:
 	
 	if %player.position.x - position.x < 0:
 		animated_sprite.flip_h = false
-	elif %player.position.x - position.x > 0:
+	elif %player.global_position.x - global_position.x > 0:
 		animated_sprite.flip_h = true
 	
 	# Add the gravity.
@@ -56,11 +55,11 @@ func _physics_process(delta: float) -> void:
 		else:
 				animated_sprite.play("aerial")
 				t += delta
-				if position.y > %player.position.y: # only do this if below the player
+				if global_position.y > %player.global_position.y: # only do this if below the player
 					#get the point on the curve enemy should reach
 					var point = bezier_curve(p0, peak, p2, t)
 				
-					velocity = (point - position).normalized() # so we can apply our own speed
+					velocity = (point - global_position).normalized() # so we can apply our own speed
 					velocity *= SPEED * speed_boost
 				else:
 					is_jumping = false
@@ -79,12 +78,12 @@ func _on_timer_timeout() -> void:
 		t = 0 #reset it so jumps work
 		is_jumping = true
 		$Timer.stop() # wait til jumps over to start again
-		peak = Vector2((position.x + %player.position.x)/2, %player.position.y - 100)
-		p0 = position
-		p2 = %player.position
+		peak = Vector2((global_position.x + %player.global_position.x)/2, %player.global_position.y - 100)
+		p0 = global_position
+		p2 = %player.global_position
 
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	if body.name == "player":
-		hurt_player.emit(DAMAGE * damage_boost)
+		Signal_global.hurt_player.emit(DAMAGE * damage_boost)
 		health = 0
