@@ -8,7 +8,7 @@ extends CharacterBody2D
 @onready var jump: AudioStreamPlayer2D = $jump
 
 
-const DAMAGE = 100
+const DAMAGE = 50
 const SPEED = 250
 
 var health = 75
@@ -34,6 +34,7 @@ func bezier_curve(p0: Vector2, p1: Vector2, p2: Vector2, t: float):
 
 
 func _physics_process(delta: float) -> void:
+	speed_boost = SPEED * 1.2 ** (Global.diffLvl - 3)
 	if health <= 0: # delete the node once it dies
 		queue_free()
 	
@@ -88,5 +89,6 @@ func _on_timer_timeout() -> void:
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	if body.name == "player":
+		damage_boost = DAMAGE * 1.2 ** (Global.diffLvl - 3)
 		Signal_global.hurt_player.emit(DAMAGE * damage_boost)
 		health = 0

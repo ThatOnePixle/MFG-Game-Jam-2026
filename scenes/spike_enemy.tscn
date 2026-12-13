@@ -66,4 +66,9 @@ target_position = Vector2(24, 0)
 position = Vector2(5, -13)
 target_position = Vector2(23, 15)
 
+[node name="Timer" type="Timer" parent="." unique_id=24842325]
+wait_time = 4.0
+autostart = true
+
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

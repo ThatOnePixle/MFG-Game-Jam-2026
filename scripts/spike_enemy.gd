@@ -10,7 +10,7 @@ var speed_boost: float = 1.0 # same as above
 var health = 100
 
 const SPEED = 100
-const DAMAGE = 40
+const DAMAGE = 25
 
 @onready var hitbox_offset = abs($Area2D.position.x)
 @onready var flip: Node2D = $"flipped by scale"
@@ -25,13 +25,14 @@ func _damage_taken(damage):
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	if body.name == "player":
+		damage_boost =  DAMAGE * 1.2 ** (Global.diffLvl - 3)
 		Signal_global.hurt_player.emit(DAMAGE * damage_boost)
 
 
 func _physics_process(delta: float) -> void:
 	if health <= 0:
 		queue_free()
-	
+	speed_boost = SPEED * 1.2 ** (Global.diffLvl - 3)
 	# Add the gravity.
 	if not is_on_floor():
 		velocity += get_gravity() * delta
@@ -47,3 +48,9 @@ func _physics_process(delta: float) -> void:
 		velocity.x = direction * SPEED * speed_boost
 
 	move_and_slide()
+
+
+func _on_timer_timeout() -> void:
+		flip.scale.x *= -1
+		direction *= -1
+		$Area2D.position.x  = hitbox_offset * direction

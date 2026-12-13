@@ -1,8 +1,9 @@
 [gd_scene format=3 uid="uid://bgdllqy0egk1u"]
 
-[ext_resource type="Script" uid="uid://6s8wbtgtqi5p" path="res://scripts/firewall.gd" id="1_4v7oo"]
+[ext_resource type="Script" uid="uid://6s8wbtgtqi5p" path="res://Scripts/firewall.gd" id="1_4v7oo"]
 [ext_resource type="Texture2D" uid="uid://cx40wocadjvrm" path="res://assets/FirewallOn.png" id="1_6a1qj"]
 [ext_resource type="Texture2D" uid="uid://b4hflasuqyi5l" path="res://assets/FirewallIdle.png" id="2_1am1r"]
+[ext_resource type="AudioStream" uid="uid://dwgqh6ytfafgn" path="res://assets/gamejam2fire.ogg" id="4_s0x2b"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1am1r"]
 size = Vector2(78, 48)
@@ -69,6 +70,18 @@ tracks/4/keys = {
 "update": 1,
 "values": [true]
 }
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("AudioStreamPlayer2D:playing")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(-0.06666667),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
 
 [sub_resource type="Animation" id="Animation_mnvpy"]
 resource_name = "animation"
@@ -134,6 +147,18 @@ tracks/4/keys = {
 "update": 1,
 "values": [true, false, true]
 }
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("AudioStreamPlayer2D:playing")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(-0.033333335, 0.36666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_14yw4"]
 _data = {
@@ -161,7 +186,7 @@ position = Vector2(6, -161.99998)
 scale = Vector2(5, 5)
 texture = ExtResource("2_1am1r")
 hframes = 4
-frame = 3
+frame = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1144374889]
 position = Vector2(-1, -22)
@@ -179,5 +204,8 @@ collision_mask = 4
 position = Vector2(5, -121)
 shape = SubResource("RectangleShape2D_4v7oo")
 disabled = true
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=584336453]
+stream = ExtResource("4_s0x2b")
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
