@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bsnq45i8pj1t"]
 
-[ext_resource type="Script" uid="uid://h41tedrfysja" path="res://scripts/shooter.gd" id="1_1e8ai"]
+[ext_resource type="Script" uid="uid://h41tedrfysja" path="res://Scripts/shooter.gd" id="1_1e8ai"]
 [ext_resource type="Texture2D" uid="uid://bmu7dna774y1j" path="res://assets/Sentry.png" id="1_gt117"]
 [ext_resource type="AudioStream" uid="uid://bhagyn3tk61yk" path="res://assets/gamejam2hittingenemy.ogg" id="3_lynhg"]
 
@@ -22,6 +22,7 @@ rotation = -1.5707964
 shape = SubResource("RectangleShape2D_1e8ai")
 
 [node name="Timer" type="Timer" parent="." unique_id=1866032196]
+wait_time = 2.75
 autostart = true
 
 [node name="hurt" type="AudioStreamPlayer2D" parent="." unique_id=1103687548]

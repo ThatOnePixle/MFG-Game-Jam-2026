@@ -3,7 +3,11 @@
 [ext_resource type="Texture2D" uid="uid://bbqcf13c17xcg" path="res://Art/Base_Background.png" id="1_4dpyx"]
 [ext_resource type="Script" uid="uid://twvvi1q1mk1p" path="res://Scripts/levels.gd" id="1_5f3p6"]
 [ext_resource type="Texture2D" uid="uid://c8x5qf01684wi" path="res://Art/tile set final.png" id="2_4dpyx"]
+[ext_resource type="AudioStream" uid="uid://cco0sqwkjjo8q" path="res://assets/gamejam2takingdamage.ogg" id="4_jv26f"]
 [ext_resource type="PackedScene" uid="uid://cqprjtekla3tk" path="res://Scenes/UI/ui.tscn" id="5_cyadu"]
+[ext_resource type="AudioStream" uid="uid://cllfarlf1ygjh" path="res://assets/gamejam2beingkilled.ogg" id="5_rb0md"]
+[ext_resource type="PackedScene" uid="uid://bj0sipmjh4sxg" path="res://Scenes/spider_enemy.tscn" id="6_5f3p6"]
+[ext_resource type="PackedScene" uid="uid://cghgpyhfye15w" path="res://Scenes/spike_enemy.tscn" id="6_xgxfi"]
 [ext_resource type="Script" uid="uid://yeqswhrgodf5" path="res://Scenes/Levels/character_body_2d.gd" id="7_jv26f"]
 [ext_resource type="PackedScene" uid="uid://df0n2u0hwpd18" path="res://Scenes/Menus/pause_menu.tscn" id="7_rb0md"]
 [ext_resource type="Texture2D" uid="uid://c53qsycohswq7" path="res://icon.svg" id="8_rb0md"]
@@ -90,16 +94,17 @@ tile_set = SubResource("TileSet_3mqfk")
 unique_name_in_owner = true
 position = Vector2(98, 350)
 scale = Vector2(2, 2)
+collision_layer = 4
 script = ExtResource("7_jv26f")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="player" unique_id=1112710167]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="player" unique_id=764647078]
 shape = SubResource("RectangleShape2D_u5ghp")
 
-[node name="Sprite2D" type="Sprite2D" parent="player" unique_id=1689868752]
+[node name="Sprite2D" type="Sprite2D" parent="player" unique_id=1301324332]
 scale = Vector2(0.17, 0.17)
 texture = ExtResource("8_rb0md")
 
-[node name="Camera2D" type="Camera2D" parent="player" unique_id=1921316002]
+[node name="Camera2D" type="Camera2D" parent="player" unique_id=2041717636]
 scale = Vector2(0.5, 0.5)
 limit_left = 0
 limit_top = 1
@@ -107,57 +112,64 @@ limit_right = 3840
 limit_bottom = 540
 drag_horizontal_enabled = true
 
-[node name="UI" parent="." unique_id=317560328 instance=ExtResource("5_cyadu")]
+[node name="player hurt" type="AudioStreamPlayer2D" parent="player" unique_id=970839195]
+stream = ExtResource("4_jv26f")
 
-[node name="Pause Menu" parent="UI" unique_id=216273034 instance=ExtResource("7_rb0md")]
-visible = false
+[node name="player die" type="AudioStreamPlayer2D" parent="player" unique_id=139106515]
+stream = ExtResource("5_rb0md")
 
-[node name="Win Screen" parent="UI" unique_id=2009730795 instance=ExtResource("11_hwvp3")]
-z_index = 10
-offset_top = -500.0
-offset_bottom = -500.0
+[node name="UI" parent="." unique_id=1139152623 instance=ExtResource("5_cyadu")]
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="UI/Win Screen" unique_id=1760469774]
-libraries/ = SubResource("AnimationLibrary_7r2dd")
-
-[node name="Music Manager" type="Node" parent="UI" unique_id=1001609640]
-
-[node name="music start" type="AudioStreamPlayer" parent="UI/Music Manager" unique_id=851803710]
-stream = ExtResource("12_7r2dd")
-volume_db = -10.0
-
-[node name="music mid" type="AudioStreamPlayer" parent="UI/Music Manager" unique_id=1197316698]
-stream = ExtResource("13_k2mw1")
-volume_db = -10.0
-
-[node name="Parallax2D" type="Parallax2D" parent="." unique_id=1911372335]
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=1639828513]
 z_index = -5
 scroll_scale = Vector2(0.5, 0.5)
 
-[node name="Background" type="Sprite2D" parent="Parallax2D" unique_id=683997311]
+[node name="Background" type="Sprite2D" parent="Parallax2D" unique_id=400754620]
 scale = Vector2(2, 2)
 texture = ExtResource("1_4dpyx")
 centered = false
 
-[node name="Background2" type="Sprite2D" parent="Parallax2D" unique_id=387001762]
+[node name="Background2" type="Sprite2D" parent="Parallax2D" unique_id=1057748222]
 position = Vector2(1920, 0)
 scale = Vector2(2, 2)
 texture = ExtResource("1_4dpyx")
 centered = false
 
-[node name="End Flag" type="Area2D" parent="." unique_id=339664179]
-position = Vector2(3740, 385)
-script = ExtResource("8_u5ghp")
+[node name="shooter" parent="." unique_id=1730166596 instance=ExtResource("8_u5ghp")]
+position = Vector2(579, 227)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="End Flag" unique_id=1650402600]
-position = Vector2(2, 5.5)
-shape = SubResource("RectangleShape2D_7r2dd")
+[node name="firewall" parent="." unique_id=1615408241 instance=ExtResource("9_hwvp3")]
+position = Vector2(966, 413)
 
-[node name="winSfx" type="AudioStreamPlayer2D" parent="End Flag" unique_id=1511634460]
-stream = ExtResource("9_hwvp3")
+[node name="Spike enemy" parent="." unique_id=638183804 instance=ExtResource("6_xgxfi")]
+position = Vector2(304, 250)
 
-[node name="Sprite2D" type="Sprite2D" parent="End Flag" unique_id=793374064]
-texture = ExtResource("10_afv7b")
+[node name="spider enemy" parent="." unique_id=883855256 instance=ExtResource("6_5f3p6")]
+position = Vector2(1910, 186)
 
-[connection signal="finished" from="UI/Music Manager/music start" to="." method="_on_music_start_finished"]
-[connection signal="body_entered" from="End Flag" to="End Flag" method="_on_body_entered"]
+[node name="shooter2" parent="." unique_id=1709462540 instance=ExtResource("8_u5ghp")]
+position = Vector2(1455, 145)
+
+[node name="Spike enemy2" parent="." unique_id=1014637019 instance=ExtResource("6_xgxfi")]
+position = Vector2(1697, 185)
+
+[node name="Spike enemy3" parent="." unique_id=1452402855 instance=ExtResource("6_xgxfi")]
+position = Vector2(1223, 300)
+
+[node name="spider enemy2" parent="." unique_id=666182193 instance=ExtResource("6_5f3p6")]
+position = Vector2(3683, 142)
+
+[node name="Spike enemy4" parent="." unique_id=1094005979 instance=ExtResource("6_xgxfi")]
+position = Vector2(3068, 296)
+
+[node name="shooter3" parent="." unique_id=981583715 instance=ExtResource("8_u5ghp")]
+position = Vector2(2766, 162)
+
+[node name="Spike enemy5" parent="." unique_id=560469348 instance=ExtResource("6_xgxfi")]
+position = Vector2(1807, 397)
+
+[node name="Spike enemy6" parent="." unique_id=1714420042 instance=ExtResource("6_xgxfi")]
+position = Vector2(3144, 403)
+
+[node name="spider enemy3" parent="." unique_id=741417033 instance=ExtResource("6_5f3p6")]
+position = Vector2(2351, 249)

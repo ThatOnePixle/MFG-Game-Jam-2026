@@ -2,15 +2,14 @@ extends CharacterBody2D
 
 #the spider enemy waits 0.5 sec then jumps towards the player
 
-@onready var shape_cast: ShapeCast2D = $ShapeCast2D
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var area: Area2D = $Area2D
 @onready var hurt: AudioStreamPlayer2D = $hurt
 @onready var jump: AudioStreamPlayer2D = $jump
 
 
-const DAMAGE = 150
-const SPEED = 500
+const DAMAGE = 50
+const SPEED = 250
 
 var health = 75
 var damage_boost = 1
@@ -35,10 +34,11 @@ func bezier_curve(p0: Vector2, p1: Vector2, p2: Vector2, t: float):
 
 
 func _physics_process(delta: float) -> void:
+	speed_boost = SPEED * 1.2 ** (Global.diffLvl - 3)
 	if health <= 0: # delete the node once it dies
 		queue_free()
 	
-	if %player.position.x - position.x < 0:
+	if %player.global_position.x - global_position.x < 0:
 		animated_sprite.flip_h = false
 	elif %player.global_position.x - global_position.x > 0:
 		animated_sprite.flip_h = true
@@ -61,14 +61,11 @@ func _physics_process(delta: float) -> void:
 		else:
 				animated_sprite.play("aerial")
 				t += delta
-				if global_position.y > %player.global_position.y: # only do this if below the player
-					#get the point on the curve enemy should reach
-					var point = bezier_curve(p0, peak, p2, t)
+				#get the point on the curve enemy should reach
+				var point = bezier_curve(p0, peak, p2, t)
 				
-					velocity = (point - global_position).normalized() # so we can apply our own speed
-					velocity *= SPEED * speed_boost
-				else:
-					is_jumping = false
+				velocity = (point - global_position).normalized() # so we can apply our own speed
+				velocity *= SPEED * speed_boost
 				
 			
 			
@@ -77,7 +74,7 @@ func _physics_process(delta: float) -> void:
 
 #when spider will jump
 func _on_timer_timeout() -> void:
-	if shape_cast.is_colliding() or (not is_on_floor()): # no jump if something on top (like player)
+	if not is_on_floor(): # no jump if something on top (like player)
 		$Timer.start()
 	else:
 		jump.play()
@@ -92,5 +89,6 @@ func _on_timer_timeout() -> void:
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	if body.name == "player":
+		damage_boost = DAMAGE * 1.2 ** (Global.diffLvl - 3)
 		Signal_global.hurt_player.emit(DAMAGE * damage_boost)
 		health = 0
