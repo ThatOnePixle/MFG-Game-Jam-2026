@@ -9,6 +9,7 @@ func _ready() -> void:
 	
 
 func _on_resume_pressed() -> void:
+	$buttonSfx.play()
 	main.pause()
 
 

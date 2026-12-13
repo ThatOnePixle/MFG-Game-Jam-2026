@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://bx4mesg8vjacs" path="res://Art/menu and buttons/Continue_hover.png" id="3_nwnlq"]
 [ext_resource type="Texture2D" uid="uid://dkie15prfdxov" path="res://Art/menu and buttons/BackToMenu.png" id="4_8kr8e"]
 [ext_resource type="Texture2D" uid="uid://cpireoo4lw6c5" path="res://Art/menu and buttons/BackToMenu_hover.png" id="5_cnjyl"]
+[ext_resource type="AudioStream" uid="uid://bkrctaortpddi" path="res://Sounds/gamejam2menusfx.ogg" id="7_nwnlq"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8kr8e"]
 atlas = ExtResource("2_nwnlq")
@@ -56,6 +57,9 @@ layout_mode = 2
 texture_normal = ExtResource("4_8kr8e")
 texture_hover = ExtResource("5_cnjyl")
 stretch_mode = 5
+
+[node name="buttonSfx" type="AudioStreamPlayer2D" parent="." unique_id=1195135625]
+stream = ExtResource("7_nwnlq")
 
 [connection signal="pressed" from="VBoxContainer/Resume" to="." method="_on_resume_pressed"]
 [connection signal="pressed" from="VBoxContainer/back to main menu" to="." method="_on_back_to_main_menu_pressed"]
