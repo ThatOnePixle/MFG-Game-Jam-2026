@@ -6,7 +6,7 @@
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_xgxfi"]
 shader = ExtResource("2_d72t2")
 shader_parameter/target_a = Color(0, 0, 0, 1)
-shader_parameter/target_b = Color(1, 1, 1, 1)
+shader_parameter/target_b = Color(0.21568628, 0.5803922, 0.44705883, 1)
 shader_parameter/min_brightness = 0.0
 shader_parameter/max_brightness = 0.3600000171
 

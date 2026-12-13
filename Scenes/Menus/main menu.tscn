@@ -1,0 +1,424 @@
+[gd_scene format=3 uid="uid://dew0ult0bi1c4"]
+
+[ext_resource type="Script" uid="uid://h0nu2qbkvhqw" path="res://Scripts/menus/main_menu.gd" id="1_d48cr"]
+[ext_resource type="Texture2D" uid="uid://dne38t5ap1hy0" path="res://Art/menu and buttons/Title.png" id="1_nq1v3"]
+[ext_resource type="Texture2D" uid="uid://bbqcf13c17xcg" path="res://Art/Base_Background.png" id="2_a7oge"]
+[ext_resource type="Texture2D" uid="uid://bibu1sd8euetx" path="res://Art/menu and buttons/Start_button.png" id="3_pbkjw"]
+[ext_resource type="Texture2D" uid="uid://bq0inhwjutj7s" path="res://Art/menu and buttons/Start_button_hover.png" id="4_ow5fa"]
+[ext_resource type="Texture2D" uid="uid://cpgcm5r5jtsle" path="res://Art/menu and buttons/Quit.png" id="5_ojp84"]
+[ext_resource type="Texture2D" uid="uid://b6m4cbdc4n27w" path="res://Art/menu and buttons/Quit_hover.png" id="6_d48cr"]
+[ext_resource type="Texture2D" uid="uid://625y5wbew2mi" path="res://Art/menu and buttons/LevelIcon.png" id="8_wxugp"]
+[ext_resource type="Texture2D" uid="uid://dyl8csgttdquo" path="res://Art/menu and buttons/LevelIcon_pressed.png" id="9_nx6oo"]
+
+[sub_resource type="Animation" id="Animation_a7oge"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(192, 34)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../start:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(372, 250)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../quit:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(416, 310)]
+}
+
+[sub_resource type="Animation" id="Animation_pbkjw"]
+resource_name = "background scroll"
+
+[sub_resource type="Animation" id="Animation_d48cr"]
+resource_name = "fade away"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(192, 46), Vector2(192, -354)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../start:position")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(372, 250), Vector2(372, -150)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../quit:position")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(416, 310), Vector2(416, -90)]
+}
+
+[sub_resource type="Animation" id="Animation_nq1v3"]
+resource_name = "float"
+length = 4.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2, 4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(192, 46), Vector2(192, 22), Vector2(192, 46)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_a7oge"]
+_data = {
+&"RESET": SubResource("Animation_a7oge"),
+&"background scroll": SubResource("Animation_pbkjw"),
+&"fade away": SubResource("Animation_d48cr"),
+&"float": SubResource("Animation_nq1v3")
+}
+
+[sub_resource type="Animation" id="Animation_ow5fa"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_cb5bj"]
+resource_name = "scroll"
+length = 32.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 32),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-936, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ojp84"]
+_data = {
+&"RESET": SubResource("Animation_ow5fa"),
+&"scroll": SubResource("Animation_cb5bj")
+}
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wxugp"]
+atlas = ExtResource("8_wxugp")
+region = Rect2(0, 0, 60, 0)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nx6oo"]
+atlas = ExtResource("9_nx6oo")
+region = Rect2(0, 0, 60, 0)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8q73s"]
+atlas = ExtResource("8_wxugp")
+region = Rect2(60, 0, 60, 0)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dhamn"]
+atlas = ExtResource("9_nx6oo")
+region = Rect2(60, 0, 60, 0)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mu030"]
+atlas = ExtResource("8_wxugp")
+region = Rect2(120, 0, 60, 0)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nlr3d"]
+atlas = ExtResource("9_nx6oo")
+region = Rect2(120, 0, 60, 0)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rkc58"]
+atlas = ExtResource("8_wxugp")
+region = Rect2(180, 0, 60, 0)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pc2og"]
+atlas = ExtResource("9_nx6oo")
+region = Rect2(180, 0, 60, 0)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2bglu"]
+atlas = ExtResource("8_wxugp")
+region = Rect2(240, 0, 60, 0)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rmssd"]
+atlas = ExtResource("9_nx6oo")
+region = Rect2(240, 0, 60, 0)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_86oho"]
+atlas = ExtResource("8_wxugp")
+region = Rect2(300, 0, 60, 0)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gimwu"]
+atlas = ExtResource("9_nx6oo")
+region = Rect2(300, 0, 60, 0)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q6ol5"]
+atlas = ExtResource("8_wxugp")
+region = Rect2(360, 0, 60, 0)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bq0hu"]
+atlas = ExtResource("9_nx6oo")
+region = Rect2(360, 0, 60, 0)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wqhfi"]
+atlas = ExtResource("9_nx6oo")
+region = Rect2(360, 0, 60, 0)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p7k4v"]
+atlas = ExtResource("8_wxugp")
+region = Rect2(420, 0, 60, 0)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2l7l3"]
+atlas = ExtResource("9_nx6oo")
+region = Rect2(420, 0, 60, 0)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_omj5m"]
+atlas = ExtResource("8_wxugp")
+region = Rect2(480, 0, 60, 0)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_46w0l"]
+atlas = ExtResource("9_nx6oo")
+region = Rect2(480, 0, 60, 0)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1h5ff"]
+atlas = ExtResource("8_wxugp")
+region = Rect2(540, 0, 60, 0)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l8qfm"]
+atlas = ExtResource("9_nx6oo")
+region = Rect2(540, 0, 60, 0)
+
+[sub_resource type="Animation" id="Animation_wxugp"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, -400)]
+}
+
+[sub_resource type="Animation" id="Animation_nx6oo"]
+resource_name = "fly in"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, -400), Vector2(0, 46)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_8q73s"]
+_data = {
+&"RESET": SubResource("Animation_wxugp"),
+&"fly in": SubResource("Animation_nx6oo")
+}
+
+[node name="Main Menu" type="Control" unique_id=420377271]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_d48cr")
+
+[node name="title" type="TextureRect" parent="." unique_id=765025652]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -288.0
+offset_top = 34.0
+offset_right = 288.0
+offset_bottom = 226.0
+grow_horizontal = 2
+texture = ExtResource("1_nq1v3")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="title" unique_id=1034127652]
+libraries/ = SubResource("AnimationLibrary_a7oge")
+autoplay = &"float"
+
+[node name="Background" type="TextureRect" parent="." unique_id=1641367179]
+z_index = -5
+layout_mode = 0
+offset_right = 960.0
+offset_bottom = 270.0
+scale = Vector2(2, 2)
+texture = ExtResource("2_a7oge")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Background" unique_id=1991943783]
+libraries/ = SubResource("AnimationLibrary_ojp84")
+autoplay = &"scroll"
+
+[node name="start" type="TextureButton" parent="." unique_id=1899784690]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -108.0
+offset_top = 250.0
+offset_right = -54.0
+offset_bottom = 270.0
+grow_horizontal = 2
+scale = Vector2(4, 4)
+texture_normal = ExtResource("3_pbkjw")
+texture_hover = ExtResource("4_ow5fa")
+
+[node name="quit" type="TextureButton" parent="." unique_id=1971965894]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -64.0
+offset_top = 310.0
+offset_bottom = 374.00012
+grow_horizontal = 2
+scale = Vector2(2, 2)
+texture_normal = ExtResource("5_ojp84")
+texture_hover = ExtResource("6_d48cr")
+
+[node name="level section" type="VBoxContainer" parent="." unique_id=141551060]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -400.0
+offset_right = -640.0
+offset_bottom = -759.9999
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(3, 3)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="level section" unique_id=325099402]
+layout_mode = 2
+alignment = 1
+
+[node name="level 1" type="TextureButton" parent="level section/HBoxContainer" unique_id=293139761]
+layout_mode = 2
+texture_normal = SubResource("AtlasTexture_wxugp")
+texture_hover = SubResource("AtlasTexture_nx6oo")
+
+[node name="level 2" type="TextureButton" parent="level section/HBoxContainer" unique_id=189773092]
+layout_mode = 2
+texture_normal = SubResource("AtlasTexture_8q73s")
+texture_hover = SubResource("AtlasTexture_dhamn")
+
+[node name="level 3" type="TextureButton" parent="level section/HBoxContainer" unique_id=1423697831]
+layout_mode = 2
+texture_normal = SubResource("AtlasTexture_mu030")
+texture_hover = SubResource("AtlasTexture_nlr3d")
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="level section" unique_id=785456549]
+layout_mode = 2
+alignment = 1
+
+[node name="level 4" type="TextureButton" parent="level section/HBoxContainer2" unique_id=1636017458]
+layout_mode = 2
+texture_normal = SubResource("AtlasTexture_rkc58")
+texture_hover = SubResource("AtlasTexture_pc2og")
+
+[node name="level 5" type="TextureButton" parent="level section/HBoxContainer2" unique_id=426443160]
+layout_mode = 2
+texture_normal = SubResource("AtlasTexture_2bglu")
+texture_hover = SubResource("AtlasTexture_rmssd")
+
+[node name="level 6" type="TextureButton" parent="level section/HBoxContainer2" unique_id=383042276]
+layout_mode = 2
+texture_normal = SubResource("AtlasTexture_86oho")
+texture_hover = SubResource("AtlasTexture_gimwu")
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="level section" unique_id=739620889]
+layout_mode = 2
+alignment = 1
+
+[node name="level 7" type="TextureButton" parent="level section/HBoxContainer3" unique_id=687943135]
+layout_mode = 2
+texture_normal = SubResource("AtlasTexture_q6ol5")
+texture_pressed = SubResource("AtlasTexture_bq0hu")
+texture_hover = SubResource("AtlasTexture_wqhfi")
+
+[node name="level 8" type="TextureButton" parent="level section/HBoxContainer3" unique_id=876635580]
+layout_mode = 2
+texture_normal = SubResource("AtlasTexture_p7k4v")
+texture_hover = SubResource("AtlasTexture_2l7l3")
+
+[node name="level 9" type="TextureButton" parent="level section/HBoxContainer3" unique_id=2099775692]
+layout_mode = 2
+texture_normal = SubResource("AtlasTexture_omj5m")
+texture_hover = SubResource("AtlasTexture_46w0l")
+
+[node name="HBoxContainer4" type="HBoxContainer" parent="level section" unique_id=1289391110]
+layout_mode = 2
+alignment = 1
+
+[node name="level 10" type="TextureButton" parent="level section/HBoxContainer4" unique_id=135713498]
+layout_mode = 2
+texture_normal = SubResource("AtlasTexture_1h5ff")
+texture_hover = SubResource("AtlasTexture_l8qfm")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="level section" unique_id=609208944]
+libraries/ = SubResource("AnimationLibrary_8q73s")
+
+[connection signal="pressed" from="start" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="quit" to="." method="_on_quit_pressed"]

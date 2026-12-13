@@ -1,3 +1,3 @@
 extends Node
 
-var diffLvl: int = 0
+var diffLvl: int = 1
