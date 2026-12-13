@@ -1,0 +1,24 @@
+[gd_scene load_steps=4 format=3 uid="uid://dwy2bsaapt35s"]
+
+[ext_resource type="Script" uid="uid://cmgicbw8hrjqe" path="res://Scripts/pallet_manager.gd" id="1_qilex"]
+[ext_resource type="Shader" uid="uid://cu5fjgg57yoay" path="res://Shaders/palette_swap.gdshader" id="2_d72t2"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xgxfi"]
+shader = ExtResource("2_d72t2")
+shader_parameter/target_a = Color(0.21568628, 0.5803922, 0.44705883, 1)
+shader_parameter/target_b = Color(0, 0, 0, 1)
+shader_parameter/min_brightness = 0.0
+shader_parameter/max_brightness = 0.3600000171
+
+[node name="Pallet Manager" type="CanvasLayer"]
+layer = 100
+script = ExtResource("1_qilex")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_xgxfi")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
