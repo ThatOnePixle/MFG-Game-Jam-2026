@@ -12,6 +12,8 @@
 [ext_resource type="AudioStream" uid="uid://bkrctaortpddi" path="res://Sounds/gamejam2menusfx.ogg" id="10_nx6oo"]
 [ext_resource type="Texture2D" uid="uid://dkie15prfdxov" path="res://Art/menu and buttons/BackToMenu.png" id="10_wqhfi"]
 [ext_resource type="Texture2D" uid="uid://cpireoo4lw6c5" path="res://Art/menu and buttons/BackToMenu_hover.png" id="11_mu030"]
+[ext_resource type="AudioStream" uid="uid://dp1gmty3reuju" path="res://Sounds/gamejam2musicbeginning2.ogg" id="13_nlr3d"]
+[ext_resource type="AudioStream" uid="uid://b5jwllyn8b16t" path="res://Sounds/gamejam2musicmiddle2.ogg" id="14_rkc58"]
 
 [sub_resource type="Animation" id="Animation_a7oge"]
 length = 0.001
@@ -242,16 +244,52 @@ atlas = ExtResource("9_nx6oo")
 region = Rect2(540, 0, 60, 0)
 
 [sub_resource type="Animation" id="Animation_wxugp"]
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Back to main menu:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(345, -92)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, -500)]
+}
 
 [sub_resource type="Animation" id="Animation_nx6oo"]
 resource_name = "fly in"
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath(".:position")
+tracks/0/path = NodePath("../Back to main menu:position")
 tracks/0/interp = 2
 tracks/0/loop_wrap = true
 tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(345, -92), Vector2(345, 454)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
 "times": PackedFloat32Array(0, 1),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
@@ -335,7 +373,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 offset_top = -500.0
 offset_right = -640.0
-offset_bottom = -859.99994
+offset_bottom = -859.99976
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(3, 3)
@@ -407,21 +445,33 @@ layout_mode = 2
 texture_normal = SubResource("AtlasTexture_1h5ff")
 texture_hover = SubResource("AtlasTexture_l8qfm")
 
-[node name="HBoxContainer5" type="HBoxContainer" parent="level section" unique_id=1128305985]
-layout_mode = 2
-alignment = 1
-
-[node name="Back to main menu" type="TextureButton" parent="level section/HBoxContainer5" unique_id=381003058]
-layout_mode = 2
-texture_normal = ExtResource("10_wqhfi")
-texture_hover = ExtResource("11_mu030")
-
 [node name="AnimationPlayer" type="AnimationPlayer" parent="level section" unique_id=609208944]
 libraries/ = SubResource("AnimationLibrary_8q73s")
 
 [node name="button click sfx" type="AudioStreamPlayer2D" parent="." unique_id=1463389373]
 stream = ExtResource("10_nx6oo")
 
+[node name="Back to main menu" type="TextureButton" parent="." unique_id=381003058]
+layout_mode = 0
+offset_left = 345.0
+offset_top = -92.0
+offset_right = 434.0
+offset_bottom = -68.0
+scale = Vector2(3, 3)
+texture_normal = ExtResource("10_wqhfi")
+texture_hover = ExtResource("11_mu030")
+
+[node name="Music Manager" type="Node" parent="." unique_id=1636033356]
+
+[node name="music start" type="AudioStreamPlayer" parent="Music Manager" unique_id=300406614]
+stream = ExtResource("13_nlr3d")
+volume_db = -15.0
+
+[node name="music mid" type="AudioStreamPlayer" parent="Music Manager" unique_id=1522039112]
+stream = ExtResource("14_rkc58")
+volume_db = -15.0
+
 [connection signal="pressed" from="start" to="." method="_on_start_pressed"]
 [connection signal="pressed" from="quit" to="." method="_on_quit_pressed"]
-[connection signal="pressed" from="level section/HBoxContainer5/Back to main menu" to="." method="_on_back_to_main_menu_pressed"]
+[connection signal="pressed" from="Back to main menu" to="." method="_on_back_to_main_menu_pressed"]
+[connection signal="finished" from="Music Manager/music start" to="." method="_on_music_start_finished"]
