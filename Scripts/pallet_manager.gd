@@ -3,17 +3,6 @@ extends CanvasLayer
 @onready var color_rect: ColorRect = $ColorRect
 
 var palettes: Dictionary = {
-	"1": [Color("379472"), Color("#000000")],
-	"2": [Color("90c7d0ff"), Color("0c1e25ff")],
-	"3": [Color("a9cc10ff"), Color("0c300cff")],
-	"4": [Color("d8d8d8ff"), Color("1e1e1eff")],
-	"5": [Color("00d764ff"), Color("031c40ff")],
-	"6": [Color("ddca6eff"), Color("321d0bff")],
-	"7": [Color("#00f5d4"), Color("1a0b2e")],
-	"8": [Color("e2b1a7ff"), Color("201a23ff")],
-	"9": [Color("#ff9900"), Color("#2b1100")],
-	"10": [Color("a020e5ff"), Color("480027ff")],
-	"11": [Color("#e31a33"), Color("#170400")],
 	"1": [Color("#000000"), Color("379472")],
 	"2": [Color("0c1e25ff"), Color("90c7d0ff")],
 	"3": [Color("0c300cff"), Color("a9cc10ff")],
