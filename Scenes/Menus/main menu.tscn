@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://b6m4cbdc4n27w" path="res://Art/menu and buttons/Quit_hover.png" id="6_d48cr"]
 [ext_resource type="Texture2D" uid="uid://625y5wbew2mi" path="res://Art/menu and buttons/LevelIcon.png" id="8_wxugp"]
 [ext_resource type="Texture2D" uid="uid://dyl8csgttdquo" path="res://Art/menu and buttons/LevelIcon_pressed.png" id="9_nx6oo"]
+[ext_resource type="AudioStream" uid="uid://bkrctaortpddi" path="res://Sounds/gamejam2menusfx.ogg" id="10_nx6oo"]
 
 [sub_resource type="Animation" id="Animation_a7oge"]
 length = 0.001
@@ -419,6 +420,9 @@ texture_hover = SubResource("AtlasTexture_l8qfm")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="level section" unique_id=609208944]
 libraries/ = SubResource("AnimationLibrary_8q73s")
+
+[node name="button click sfx" type="AudioStreamPlayer2D" parent="." unique_id=1463389373]
+stream = ExtResource("10_nx6oo")
 
 [connection signal="pressed" from="start" to="." method="_on_start_pressed"]
 [connection signal="pressed" from="quit" to="." method="_on_quit_pressed"]
