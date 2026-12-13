@@ -4,20 +4,18 @@ extends CharacterBody2D
 #in case of knockback by the player
 #only its spikes harm the player
 
-
+var direction = 1
 var damage_boost: float = 1.0 # higher difficulty = higher boost
 var speed_boost: float = 1.0 # same as above
-var direction = 1 # the enemy faces right initially
 var health = 100
 
 const SPEED = 100
 const DAMAGE = 40
 
-@onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
-@onready var ray_cast_right: RayCast2D = $RayCastRight
-@onready var ray_cast_left: RayCast2D = $RayCastLeft
-@onready var ray_cast_ground_right: RayCast2D = $RayCastGroundRight
-@onready var ray_cast_ground_left: RayCast2D = $RayCastGroundLeft
+@onready var hitbox_offset = abs($Area2D.position.x)
+@onready var flip: Node2D = $"flipped by scale"
+@onready var ray_cast: RayCast2D = $"flipped by scale/RayCast"
+@onready var ray_cast_ground: RayCast2D = $"flipped by scale/RayCastGround"
 @onready var hurt: AudioStreamPlayer2D = $hurt
 
 
@@ -39,19 +37,13 @@ func _physics_process(delta: float) -> void:
 		velocity += get_gravity() * delta
 	
 	#check for collisions(triggers a turn)
-	if ray_cast_right.is_colliding() or (! ray_cast_ground_right.is_colliding()):
-		direction = -1
-		animated_sprite.flip_h = true
-		
-	if ray_cast_left.is_colliding() or (! ray_cast_ground_left.is_colliding()):
-		direction = 1
-		animated_sprite.flip_h = false
+	if ray_cast.is_colliding() or (! ray_cast_ground.is_colliding()):
+		flip.scale.x *= -1
+		direction *= -1
+		$Area2D.position.x  = hitbox_offset * direction
 		
 	#left to right movement only happens on the ground
 	if is_on_floor():
-		if direction != 0:
-			velocity.x = direction * SPEED * speed_boost
-		else:
-			velocity.x = move_toward(velocity.x, 0, SPEED)
+		velocity.x = direction * SPEED * speed_boost
 
 	move_and_slide()

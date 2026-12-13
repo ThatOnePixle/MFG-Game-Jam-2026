@@ -94,10 +94,10 @@ position = Vector2(892, 414)
 position = Vector2(702, 107)
 
 [node name="Spike enemy" parent="." unique_id=638183804 instance=ExtResource("6_xgxfi")]
-position = Vector2(1233, 312)
+position = Vector2(322, 253)
 
-[node name="Spike enemy3" parent="." unique_id=764201426 instance=ExtResource("6_xgxfi")]
-position = Vector2(309, 248)
+[node name="Spike enemy2" parent="." unique_id=1861281789 instance=ExtResource("6_xgxfi")]
+position = Vector2(91, 117)
 
-[node name="Spike enemy4" parent="." unique_id=117445455 instance=ExtResource("6_xgxfi")]
-position = Vector2(706, 298)
+[node name="Spike enemy3" parent="." unique_id=1345664202 instance=ExtResource("6_xgxfi")]
+position = Vector2(1176, 297)
