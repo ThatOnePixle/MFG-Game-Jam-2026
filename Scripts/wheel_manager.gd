@@ -9,7 +9,7 @@ func _ready() -> void:
 		loop()
 
 func loop():
-	await get_tree().create_timer(40).timeout
+	await get_tree().create_timer(30).timeout
 	increase_wheel()
 	loop()
 
