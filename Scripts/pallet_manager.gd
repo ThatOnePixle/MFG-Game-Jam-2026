@@ -14,6 +14,17 @@ var palettes: Dictionary = {
 	"9": [Color("#ff9900"), Color("#2b1100")],
 	"10": [Color("a020e5ff"), Color("480027ff")],
 	"11": [Color("#e31a33"), Color("#170400")],
+	"1": [Color("#000000"), Color("379472")],
+	"2": [Color("0c1e25ff"), Color("90c7d0ff")],
+	"3": [Color("0c300cff"), Color("a9cc10ff")],
+	"4": [Color("1e1e1eff"), Color("d8d8d8ff")],
+	"5": [Color("031c40ff"), Color("00d764ff")],
+	"6": [Color("321d0bff"), Color("ddca6eff")],
+	"7": [Color("1a0b2e"), Color("#00f5d4")],
+	"8": [Color("201a23ff"), Color("e2b1a7ff")],
+	"9": [Color("#2b1100"), Color("#ff9900")],
+	"10": [Color("480027ff"), Color("a020e5ff")],
+	"11": [Color("#170400"), Color("#e31a33")],
 }
 
 #var current_index: int = 0

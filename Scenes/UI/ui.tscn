@@ -4,6 +4,12 @@
 [ext_resource type="PackedScene" uid="uid://dwy2bsaapt35s" path="res://Scenes/UI/pallet_manager.tscn" id="2_alcrr"]
 [ext_resource type="Texture2D" uid="uid://ejs8pvvb67q5" path="res://Art/DiffWheel.png" id="3_1c2ca"]
 [ext_resource type="Texture2D" uid="uid://cmhqqxg1jaelf" path="res://Art/SpeedUp.png" id="4_duuxe"]
+[gd_scene format=3 uid="uid://cqprjtekla3tk"]
+
+[ext_resource type="Script" uid="uid://bt0d1wa6d0see" path="res://Scripts/wheel_manager.gd" id="1_fo61o"]
+[ext_resource type="Texture2D" uid="uid://ejs8pvvb67q5" path="res://Art/DiffWheel.png" id="3_1c2ca"]
+[ext_resource type="Texture2D" uid="uid://cmhqqxg1jaelf" path="res://Art/SpeedUp.png" id="4_duuxe"]
+[ext_resource type="AudioStream" uid="uid://cmyhhu6ve4se7" path="res://Sounds/gamejam2crankturn.ogg" id="5_alcrr"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_cyadu"]
 atlas = ExtResource("3_1c2ca")
@@ -136,14 +142,25 @@ script = ExtResource("1_fo61o")
 [node name="Pallet Manager" parent="Wheel manager" instance=ExtResource("2_alcrr")]
 
 [node name="Wheel Sprite" type="AnimatedSprite2D" parent="Wheel manager"]
+[node name="UI" type="CanvasLayer" unique_id=1183571254]
+
+[node name="Wheel manager" type="Node2D" parent="." unique_id=2022964326]
+position = Vector2(480, 340)
+script = ExtResource("1_fo61o")
+
+[node name="Wheel Sprite" type="AnimatedSprite2D" parent="Wheel manager" unique_id=1566281308]
 position = Vector2(0, 140)
 scale = Vector2(4, 4)
 sprite_frames = SubResource("SpriteFrames_cyadu")
 animation = &"numbers"
 
 [node name="Speed Up Text" type="AnimatedSprite2D" parent="Wheel manager"]
+[node name="Speed Up Text" type="AnimatedSprite2D" parent="Wheel manager" unique_id=2106559228]
 position = Vector2(0, -250)
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_irw6p")
 animation = &"flash"
 frame_progress = 0.27511254
+
+[node name="spining sfx" type="AudioStreamPlayer2D" parent="Wheel manager" unique_id=467838331]
+stream = ExtResource("5_alcrr")
