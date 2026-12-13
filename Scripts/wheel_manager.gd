@@ -1,6 +1,7 @@
 extends Node
 
 @onready var wheelSprite = $"Wheel Sprite"
+@onready var palletManager = $"Pallet Manager"
 @onready var speedUpText = $"Speed Up Text"
 @onready var spiningSfx = $"spining sfx"
 
@@ -26,7 +27,6 @@ func _unhandled_input(event: InputEvent) -> void:
 func increase_wheel():
 	if Global.diffLvl < 11:
 		wheelSprite.play("spin")
-		spiningSfx.play()
 		await get_tree().create_timer(1.0).timeout
 		Global.diffLvl += 1
 		spiningSfx.stop()

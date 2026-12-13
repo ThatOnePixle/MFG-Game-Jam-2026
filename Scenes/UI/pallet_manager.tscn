@@ -10,7 +10,7 @@ shader_parameter/target_b = Color(0.21568628, 0.5803922, 0.44705883, 1)
 shader_parameter/min_brightness = 0.0
 shader_parameter/max_brightness = 0.3600000171
 
-[node name="Pallet Manager" type="CanvasLayer" unique_id=473813050]
+[node name="Pallet Manager" type="CanvasLayer" unique_id=1374641567]
 layer = 100
 script = ExtResource("1_qilex")
 

@@ -10,8 +10,8 @@ func _on_back_to_main_menu_pressed() -> void:
 
 func _on_next_level_pressed() -> void:
 	Engine.time_scale = 1
-	Global.diffLvl += 1
 	Global.currentLevel += 1
+	Global.diffLvl += Global.currentLevel
 	PalletManager.set_palette_by_name(str(Global.diffLvl))
 	
 	$buttonSfx.play()
