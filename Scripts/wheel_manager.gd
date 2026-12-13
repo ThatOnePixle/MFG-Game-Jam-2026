@@ -5,8 +5,13 @@ extends Node
 @onready var spiningSfx = $"spining sfx"
 
 func _ready() -> void:
-		speedUpText.frame = 1
 		loop()
+		
+		speedUpText.frame = 1
+		
+		wheelSprite.stop()
+		wheelSprite.animation = "numbers"
+		wheelSprite.frame = Global.diffLvl - 1
 
 func loop():
 	await get_tree().create_timer(30).timeout
